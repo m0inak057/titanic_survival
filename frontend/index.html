@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMS Titanic • Survival Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ocean-bg"></div>
+  
+  <header class="hero">
+    <div class="ship-icon">🚢</div>
+    <h1 class="hero-title">RMS Titanic</h1>
+    <p class="hero-subtitle">Survival Prediction System</p>
+    <div class="hero-divider"></div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="info-card">
+        <h2>⚓ Passenger Information</h2>
+        <p>Enter passenger details to predict survival probability on the historic voyage of April 15, 1912.</p>
+      </div>
+
+      <form id="predict-form" class="prediction-form">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="pclass">🎫 Passenger Class</label>
+            <select id="pclass" name="pclass">
+              <option value="1">First Class</option>
+              <option value="2">Second Class</option>
+              <option value="3" selected>Third Class</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sex">👤 Gender</label>
+            <select id="sex" name="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="age">🎂 Age</label>
+            <input type="number" id="age" name="age" min="0" max="100" step="1" value="30" placeholder="Years" />
+          </div>
+
+          <div class="field-group">
+            <label for="sibsp">👥 Siblings/Spouses</label>
+            <input type="number" id="sibsp" name="sibsp" min="0" max="10" value="0" placeholder="Count" />
+          </div>
+
+          <div class="field-group">
+            <label for="parch">👨‍👩‍👧 Parents/Children</label>
+            <input type="number" id="parch" name="parch" min="0" max="10" value="0" placeholder="Count" />
+          </div>
+
+          <div class="field-group">
+            <label for="fare">💰 Fare (£)</label>
+            <input type="number" id="fare" name="fare" min="0" step="0.01" value="32" placeholder="British Pounds" />
+          </div>
+
+          <div class="field-group full-width">
+            <label for="embarked">⚓ Port of Embarkation</label>
+            <select id="embarked" name="embarked">
+              <option value="S" selected>Southampton, England</option>
+              <option value="C">Cherbourg, France</option>
+              <option value="Q">Queenstown, Ireland</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="predict-btn">
+          <span class="btn-text">Predict Survival</span>
+          <span class="btn-icon">🔮</span>
+        </button>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div class="result-card">
+          <div class="result-icon" id="result-icon">⏳</div>
+          <h3 class="result-title" id="result-title">Analyzing...</h3>
+          <div class="result-probability" id="result-probability"></div>
+          <p class="result-message" id="result-message"></p>
+          <div class="result-bar-container">
+            <div class="result-bar" id="result-bar"></div>
+          </div>
+          
+          <div class="factors-section" id="factors-section">
+            <h4 class="factors-title">📊 Key Factors Analyzed</h4>
+            <div class="factors-grid" id="factors-grid"></div>
+            
+            <div class="model-info">
+              <h4 class="model-title">🤖 Model Information</h4>
+              <p class="model-description" id="model-description"></p>
+              <div class="confidence-range" id="confidence-range"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with ML • Logistic Regression & Random Forest</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
