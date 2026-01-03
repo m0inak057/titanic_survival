@@ -7,7 +7,7 @@ const resultMessage = document.getElementById('result-message');
 const resultBar = document.getElementById('result-bar');
 
 // Change this if your backend runs on a different host/port
-const API_URL = 'http://127.0.0.1:8000/predict/';
+const API_URL = 'https://titanic-survival-qxmi.onrender.com';
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
