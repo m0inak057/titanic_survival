@@ -7,7 +7,8 @@ const resultMessage = document.getElementById('result-message');
 const resultBar = document.getElementById('result-bar');
 
 // Change this if your backend runs on a different host/port
-const API_URL = 'https://titanic-survival-qxmi.onrender.com';
+// Use the /predict/ endpoint exposed by the Django backend
+const API_URL = 'https://titanic-survival-qxmi.onrender.com/predict/';
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
